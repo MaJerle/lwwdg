@@ -36,8 +36,8 @@ static void
 task1(void* arg) {
     static lwwdg_wdg_t wdg;
 
-    lwwdg_add(&wdg, 3000);           /* Must be reloaded at least every 3000 ms */
-    lwwdg_set_name(&wdg, "task_1_wdg"); /* Optional, when LWWDG_CFG_ENABLE_WDG_NAME is enabled */
+    /* Must be reloaded at least every 3000 ms. Name is used only when LWWDG_CFG_ENABLE_WDG_NAME is enabled */
+    lwwdg_add_ex(&wdg, 3000, "task_1_wdg");
     while (1) {
         /* Do the work... */
         lwwdg_reload(&wdg);
@@ -54,7 +54,8 @@ main(void) {
         if (lwwdg_process()) {
             hw_watchdog_reload(); /* All software watchdogs OK, reload your hardware watchdog */
         } else {
-            lwwdg_print_expired(); /* At least one thread failed, hardware watchdog will reset the system */
+            /* At least one thread failed, hardware watchdog will reset the system.
+               Expired watchdog names were already printed by lwwdg_process() on first failure */
         }
         sleep_ms(500);
     }

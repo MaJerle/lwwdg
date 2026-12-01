@@ -110,7 +110,7 @@ extern "C" {
 #define LWWDG_CRITICAL_SECTION_LOCK()                                                                                  \
     do {                                                                                                               \
         primask = __get_PRIMASK();                                                                                     \
-        __disable_IRQ();                                                                                               \
+        __disable_irq();                                                                                               \
     } while (0)
 #endif
 

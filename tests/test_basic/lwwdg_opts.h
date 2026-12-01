@@ -6,18 +6,20 @@
 #define LWWDG_OPTS_HDR_H
 
 #include <stdint.h>
-#include <time.h>
 
-/* Portable millisecond tick source, used only for host-based tests */
-static inline uint32_t
-lwwdg_test_get_tick(void) {
-    return (uint32_t)(((uint64_t)clock() * 1000) / CLOCKS_PER_SEC);
-}
-#define LWWDG_GET_TIME() lwwdg_test_get_tick()
+/* Fake tick, fully controlled by the test */
+extern uint32_t test_tick;
+#define LWWDG_GET_TIME() test_tick
 
-/* Test binary is single threaded -> no real locking is required */
+/* Lock tracking: test verifies debug print is not called while locked */
+extern int test_lock_depth;
 #define LWWDG_CRITICAL_SECTION_DEFINE
-#define LWWDG_CRITICAL_SECTION_LOCK()
-#define LWWDG_CRITICAL_SECTION_UNLOCK()
+#define LWWDG_CRITICAL_SECTION_LOCK()   (++test_lock_depth)
+#define LWWDG_CRITICAL_SECTION_UNLOCK() (--test_lock_depth)
+
+/* Capture names of expired watchdogs */
+void test_name_err_debug(const char* name);
+#define LWWDG_CFG_ENABLE_WDG_NAME           1
+#define LWWDG_CFG_WDG_NAME_ERR_DEBUG(_name_) test_name_err_debug(_name_)
 
 #endif /* LWWDG_OPTS_HDR_H */
