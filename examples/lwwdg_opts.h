@@ -1,10 +1,10 @@
 /**
- * \file            lwwdg_opts_template.h
- * \brief           LwWDG configuration file
+ * \file            lwwdg_opts.h
+ * \brief           LwWDG WIN32 example options file
  */
 
 /*
- * Copyright (c) 2024 Tilen MAJERLE
+ * Copyright (c) 2026 Tilen MAJERLE
  *
  * Permission is hereby granted, free of charge, to any person
  * obtaining a copy of this software and associated documentation
@@ -29,7 +29,7 @@
  * This file is part of LWWDG - Lightweight watchdog for RTOS in embedded systems.
  *
  * Author:          Tilen MAJERLE <tilen@majerle.eu>
- * Version:         v1.1.2
+ * Version:         v1.2.0
  */
 #ifndef LWWDG_HDR_OPTS_H
 #define LWWDG_HDR_OPTS_H

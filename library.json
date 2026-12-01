@@ -1,6 +1,6 @@
 {
     "name": "LwWDG",
-    "version": "v1.1.2",
+    "version": "1.2.0",
     "description": "Lightweight watchdog for operating systems and embedded systems",
     "keywords": "lwwdg, watchdog, lightweight, independent, watchdog, rtos, os, system",
     "repository": {
@@ -22,7 +22,6 @@
     "export": {
         "exclude": [
             ".github",
-            "dev",
             "docs",
             "**/.vs",
             "**/Debug",
@@ -31,6 +30,8 @@
         ]
     },
     "build": {
-        "includeDir": "lwwdg/src/include"
+        "includeDir": "lwwdg/src/include",
+        "srcDir": ".",
+        "srcFilter": "+<lwwdg>"
     }
 }
